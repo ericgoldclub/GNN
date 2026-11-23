@@ -36,6 +36,14 @@ _Avoid_: Latent, embedding, representation
 The distribution of codes obtained by encoding a dataset (the push-forward through the encoder).
 _Avoid_: Latent space, latent distribution
 
+**Synthetic data**:
+Data points produced by sampling codes from a model of the code distribution (a GMM, or the standard normal in Task 2) and passing them through the decoder.
+_Avoid_: Generated samples, fake data
+
+**MMD weight**:
+The factor multiplying the MMD term in the training loss of the MMD autoencoder; the reconstruction term has weight 1.
+_Avoid_: Lambda, beta, regularization strength
+
 **Noise level**:
 The `noise` argument of `make_moons`, i.e. the standard deviation of the Gaussian noise added to the two-moons points.
 _Avoid_: Noise, sigma
