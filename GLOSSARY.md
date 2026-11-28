@@ -14,22 +14,26 @@ _Avoid_: Default config, standard setting
 A series of training runs in which exactly one hyperparameter of the base configuration is varied.
 _Avoid_: Grid search, scan
 
+**Selection score**:
+The single number a hyperparameter study ranks configurations by, lower being better: test MSE for the autoencoders (Exercise 2), sample MMD² for the invertible networks (Exercise 3).
+_Avoid_: Metric, objective
+
 **Combined configuration**:
-The configuration made by taking, for every hyperparameter, the value that gave the lowest test MSE in that hyperparameter's sweep.
+The configuration made by taking, for every hyperparameter, the value that gave the best selection score in that hyperparameter's sweep.
 _Avoid_: Merged config, optimal config
 
 **Best configuration**:
-Whichever configuration, among all sweep runs and the combined configuration, has the lowest test MSE.
+Whichever configuration, among all sweep runs and the combined configuration, has the best selection score.
 _Avoid_: Optimal configuration, final model
 
 **Weak configuration**:
-The sweep run with the highest test MSE, shown as a visual contrast to the best configuration.
+The sweep run with the worst selection score, shown as a visual contrast to the best configuration.
 _Avoid_: Worst model, bad config
 
 ### Autoencoder
 
 **Code**:
-The output of the encoder for one data point; its dimension is the bottleneck size.
+The output of the encoder for one data point. In an autoencoder its dimension is the bottleneck size; in an invertible network it equals the data dimension.
 _Avoid_: Latent, embedding, representation
 
 **Code distribution**:
@@ -47,3 +51,13 @@ _Avoid_: Lambda, beta, regularization strength
 **Noise level**:
 The `noise` argument of `make_moons`, i.e. the standard deviation of the Gaussian noise added to the two-moons points.
 _Avoid_: Noise, sigma
+
+### Invertible network
+
+**Important code dimensions**:
+The first k code dimensions of an invertible network trained with an artificial bottleneck; reconstruction must succeed from these alone.
+_Avoid_: Latent bottleneck, main dims
+
+**Detail code dimensions**:
+The code dimensions beyond the first k, which carry what reconstruction does not need.
+_Avoid_: Unimportant dims, nuisance dims, residual code
