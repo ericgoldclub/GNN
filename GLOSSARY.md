@@ -15,7 +15,7 @@ A series of training runs in which exactly one hyperparameter of the base config
 _Avoid_: Grid search, scan
 
 **Selection score**:
-The single number a hyperparameter study ranks configurations by, lower being better: test MSE for the autoencoders (Exercise 2), sample MMD² for the invertible networks (Exercise 3).
+The single number a hyperparameter study ranks configurations by, lower being better: test MSE for the autoencoders (Exercise 2), test NLL for the invertible networks (Exercise 3).
 _Avoid_: Metric, objective
 
 **Combined configuration**:
