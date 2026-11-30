@@ -2,6 +2,33 @@
 
 Homework for the lecture "Generative neural networks for the sciences" (WS 2026/27). Each `Abgabe N/` folder is one exercise sheet.
 
+## Workflow
+
+**Roadmap feature**:
+One bullet of a phase in `ROADMAP.md`; a long-term goal, not a task.
+_Avoid_: roadmap task, roadmap item
+
+**Spec**:
+A GitHub issue that describes one roadmap feature in full, written after a grilling session.
+
+**Ticket**:
+A GitHub issue cut from a spec; the unit of work of one implementation session.
+_Avoid_: task
+
+**Map**:
+The `/wayfinder` issue that plans one roadmap phase; its decision tickets hold the open design questions.
+_Avoid_: plan, phase issue
+
+**Grilling session**:
+A question-and-answer design discussion, held inside a decision ticket of a map.
+
+**Measured / derived / guess**:
+The origin of every number stated: read off a run or test, worked out from known quantities, or estimated.
+
+**Within tolerance**:
+Two results whose difference stays below a stated tolerance, with the tolerance's origin (measured or derived) named.
+_Avoid_: same results, agrees, matches (without the tolerance)
+
 ## Language
 
 ### Hyperparameter study

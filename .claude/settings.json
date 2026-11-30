@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(//tmp/**)",
+      "Bash(sed -i*)",
+      "Bash(perl -i*)",
+      "Bash(perl -pi*)"
+    ]
+  }
+}
