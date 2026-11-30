@@ -1,6 +1,8 @@
 # Rules for Claude in this project
 
-<One sentence: what this project does and what it is built on.>
+Homework for the lecture *Generative neural networks for the sciences*
+(WS 2026/27), one `Abgabe N/` notebook per sheet, built on PyTorch,
+scikit-learn, NumPy, SciPy and Matplotlib.
 
 The general working rules live in `~/.claude/CLAUDE.md`. This file adds the
 rules of this project and takes precedence where it is more specific.
@@ -16,31 +18,40 @@ and fill them with me, one grilling round at a time.
 Read `ROADMAP.md` (long-term features, not tasks) and the issue I name.
 Before working in an area, read the ADRs that touch it (`DECISIONS.md` is the
 index).
-<Further must-reads, e.g. "before touching code taken from X, read docs/research/X-map.md".>
+Before working on a sheet, read its `Abgabe N/exNN.pdf`.
 
 ## Hard constraints
 
-<Project guardrails, e.g.:>
-- <Read-only folders.>
-- <Allowed packages and versions; how to import them.>
-- <Where constants live (e.g. parameter files), never in code.>
-- `docs/learning/` is my own material: do not read, edit or delete it.
-  <Adjust or delete.>
+- `Abgabe 1/`, `Abgabe 2/` and every `exNN.pdf` are read-only. Zip files are
+  mine; ignore them.
+- One Python environment for the whole project: `.venv` at the repo root,
+  pinned in `requirements.txt`. Never create another venv.
+- Allowed packages: torch, numpy, scipy, scikit-learn, matplotlib, IPython
+  (versions in `requirements.txt`). Plain `import x` / `from x import y`.
+  Ask before adding any other package.
+- Seeds and hyperparameters live in named constants and config dicts at the
+  top of each task's section in the notebook, never inline in training calls.
 
 ## Runs
 
-<If the project produces runs: run folder layout, provenance, thin scripts.>
+- Checkpoints: `Abgabe N/checkpoints/<dataset>_<config-hash>.pt`; figures:
+  `Abgabe N/figures/`. Both are committed.
+- Training goes through the hash-keyed checkpoint cache: an unchanged config
+  loads, a changed config retrains.
 
 ## Code style
 
-<Language-specific rules, e.g. naming, imports, docstring format.>
+- PEP 8, no type hints.
+- A short docstring only where the name does not say enough.
+- Helper functions are defined once per notebook and reused across its tasks.
 
 ## Checking changes
 
-- Tests: `<test command>`.
-- Small end-to-end case:
-  `<smoke command> scratch/dev-tests/<ticket>/<date>_smoke`.
-- <How outputs are compared to references, if they are.>
+- Tests: execute the whole notebook; it passes when every cell runs and all
+  its asserts hold. Training is cached, so re-runs are cheap.
+  `.venv/bin/jupyter nbconvert --to notebook --execute "Abgabe N/<notebook>.ipynb" --output-dir scratch/dev-tests/<ticket>/<date>_tests 2>&1 | tee scratch/dev-tests/<ticket>/<date>_tests/log.txt`
+- Small end-to-end case: the same full execution; the notebook's debug cells
+  are its end-to-end case and cannot be run alone from the command line.
 
 ## Agent skills
 

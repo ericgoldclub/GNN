@@ -6,7 +6,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 - **`GLOSSARY.md`** at the repo root.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in. `DECISIONS.md` is their index.
-- <Further must-reads of this project.>
+- **`Abgabe N/exNN.pdf`**: the exercise sheet, before working on that sheet.
 
 If `GLOSSARY.md` doesn't exist yet, **proceed silently**. Don't flag its absence; don't suggest creating it upfront. The `/domain-modeling` skill creates it lazily when terms actually get resolved.
 
