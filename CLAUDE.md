@@ -31,6 +31,22 @@ Before working on a sheet, read its `Abgabe N/exNN.pdf`.
   Ask before adding any other package.
 - Seeds and hyperparameters live in named constants and config dicts at the
   top of each task's section in the notebook, never inline in training calls.
+- Temporary files, test logs and handoffs go into `Abgabe N/scratch/` of the
+  current sheet, not into a `scratch/` at the repo root.
+- I edit the notebooks in Jupyter myself. While an agent edits a notebook, I
+  keep it closed in Jupyter; if the file changed in cells the agent did not
+  touch, stop and ask.
+
+## Editing notebooks
+
+A notebook too large for Read (and so for NotebookEdit) is edited like this:
+- Before editing: `jupyter nbconvert --clear-output --inplace <notebook>`.
+- Each cell's source is written with Write into `Abgabe N/scratch/cells/`,
+  then spliced in with
+  `.venv/bin/python tools/notebook_cell.py <notebook> <replace|insert-after> <cell-id> <source-file>`
+  (`.md` sources become markdown cells).
+- At the end of each ticket: `jupyter nbconvert --to notebook --execute --inplace <notebook>`,
+  so the committed notebook carries its outputs.
 
 ## Runs
 
@@ -49,7 +65,8 @@ Before working on a sheet, read its `Abgabe N/exNN.pdf`.
 
 - Tests: execute the whole notebook; it passes when every cell runs and all
   its asserts hold. Training is cached, so re-runs are cheap.
-  `.venv/bin/jupyter nbconvert --to notebook --execute "Abgabe N/<notebook>.ipynb" --output-dir scratch/dev-tests/<ticket>/<date>_tests 2>&1 | tee scratch/dev-tests/<ticket>/<date>_tests/log.txt`
+  From `Abgabe N/`:
+  `../.venv/bin/jupyter nbconvert --to notebook --execute <notebook>.ipynb --ExecutePreprocessor.timeout=-1 --output-dir scratch/dev-tests/<ticket>/<date>_tests 2>&1 | tee scratch/dev-tests/<ticket>/<date>_tests/log.txt`
 - Small end-to-end case: the same full execution; the notebook's debug cells
   are its end-to-end case and cannot be run alone from the command line.
 
